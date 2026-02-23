@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Памятка: Цикл while в Python</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f3e8ff; /* Soft purple background */
+            background-image: radial-gradient(#d8b4fe 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #1e293b; 
+            border-radius: 4px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #475569; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-gray-800 py-8 px-4 sm:px-6 lg:px-8 min-h-screen flex justify-center">
+
+    <div class="max-w-4xl w-full space-y-8">
+        
+        <!-- Header -->
+        <header class="text-center bg-white rounded-3xl p-8 shadow-xl border border-purple-100 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400"></div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600 mb-4 tracking-tight">
+                Цикл <span class="code-font bg-purple-100 text-purple-700 px-2 rounded-lg border border-purple-200">while</span> в Python
+            </h1>
+            <p class="text-lg text-gray-600 font-semibold">
+                Твоя идеальная шпаргалка для контрольной, Ева! 🐍✨<br>
+                <span class="text-pink-500 font-bold mt-2 inline-block">С любовью от Миши ❤️</span>
+            </p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Card 1: База -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                <div class="flex items-center gap-3 mb-4 text-purple-600">
+                    <i data-lucide="play-circle" class="w-8 h-8"></i>
+                    <h2 class="text-2xl font-bold text-gray-800">1. Как это работает?</h2>
+                </div>
+                <p class="mb-4 text-gray-600">
+                    Слово <strong>while</strong> переводится как «пока». Цикл будет повторять действия внутри себя <strong>до тех пор, пока условие истинно (True)</strong>.
+                </p>
+                <div class="bg-slate-800 rounded-xl p-4 shadow-inner">
+<pre class="code-font text-sm sm:text-base text-gray-300 overflow-x-auto">
+<span class="text-pink-400 font-bold">while</span> <span class="text-yellow-300">условие</span>:
+    <span class="text-slate-500"># тело цикла (обязательно отступ!)</span>
+    <span class="text-blue-300">print</span>(<span class="text-green-300">"Делаем что-то"</span>)
+</pre>
+                </div>
+            </div>
+
+            <!-- Card 2: Простой пример -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                <div class="flex items-center gap-3 mb-4 text-indigo-500">
+                    <i data-lucide="code" class="w-8 h-8"></i>
+                    <h2 class="text-2xl font-bold text-gray-800">2. Классический пример</h2>
+                </div>
+                <p class="mb-4 text-gray-600">
+                    Считаем от 1 до 3. Обязательно нужно <strong>увеличивать счетчик</strong>, иначе цикл никогда не закончится!
+                </p>
+                <div class="bg-slate-800 rounded-xl p-4 shadow-inner">
+<pre class="code-font text-sm sm:text-base text-gray-300 overflow-x-auto">
+kisses = <span class="text-orange-300">1</span>
+<span class="text-pink-400 font-bold">while</span> kisses <= <span class="text-orange-300">3</span>:
+    <span class="text-blue-300">print</span>(<span class="text-green-300">"Целую Еву раз:"</span>, kisses)
+    kisses += <span class="text-orange-300">1</span>  <span class="text-slate-500"># Увеличиваем счетчик поцелуев</span>
+    
+<span class="text-slate-500"># Вывод:</span>
+<span class="text-slate-500"># Целую Еву раз: 1</span>
+<span class="text-slate-500"># Целую Еву раз: 2</span>
+<span class="text-slate-500"># Целую Еву раз: 3</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Card 3: Break и Continue -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow duration-300 md:col-span-2">
+                <div class="flex items-center gap-3 mb-4 text-pink-500">
+                    <i data-lucide="gamepad-2" class="w-8 h-8"></i>
+                    <h2 class="text-2xl font-bold text-gray-800">3. Управление циклом (Важно!)</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-lg mb-2 text-rose-500 flex items-center gap-2">
+                            <i data-lucide="stop-circle" class="w-5 h-5"></i> break
+                        </h3>
+                        <p class="text-gray-600 mb-2 text-sm">Мгновенно <strong>останавливает</strong> и ломает весь цикл. Мы выходим из него навсегда.</p>
+                        <div class="bg-slate-800 rounded-xl p-3">
+<pre class="code-font text-xs sm:text-sm text-gray-300 overflow-x-auto">
+i = <span class="text-orange-300">0</span>
+<span class="text-pink-400 font-bold">while</span> <span class="text-pink-400 font-bold">True</span>: <span class="text-slate-500"># бесконечный цикл</span>
+    i += <span class="text-orange-300">1</span>
+    <span class="text-pink-400 font-bold">if</span> i == <span class="text-orange-300">3</span>:
+        <span class="text-rose-400 font-bold">break</span> <span class="text-slate-500"># Выходим при i=3</span>
+    <span class="text-blue-300">print</span>(i) 
+<span class="text-slate-500"># Выведет только: 1, 2</span>
+</pre>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-2 text-sky-500 flex items-center gap-2">
+                            <i data-lucide="skip-forward" class="w-5 h-5"></i> continue
+                        </h3>
+                        <p class="text-gray-600 mb-2 text-sm">Пропускает всё, что ниже, и <strong>перепрыгивает</strong> на следующий шаг (итерацию).</p>
+                        <div class="bg-slate-800 rounded-xl p-3">
+<pre class="code-font text-xs sm:text-sm text-gray-300 overflow-x-auto">
+i = <span class="text-orange-300">0</span>
+<span class="text-pink-400 font-bold">while</span> i < <span class="text-orange-300">3</span>:
+    i += <span class="text-orange-300">1</span>
+    <span class="text-pink-400 font-bold">if</span> i == <span class="text-orange-300">2</span>:
+        <span class="text-sky-400 font-bold">continue</span> <span class="text-slate-500"># Пропускаем двойку!</span>
+    <span class="text-blue-300">print</span>(i)
+<span class="text-slate-500"># Выведет: 1, 3</span>
+</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: while ... else -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                <div class="flex items-center gap-3 mb-4 text-emerald-500">
+                    <i data-lucide="sparkles" class="w-8 h-8"></i>
+                    <h2 class="text-2xl font-bold text-gray-800">4. Секретная фишка: else</h2>
+                </div>
+                <p class="mb-4 text-gray-600 text-sm">
+                    Блок <code class="bg-gray-100 px-1 rounded text-pink-500 font-bold">else</code> сработает <strong>только если</strong> цикл завершился сам по себе (условие стало False), а не был прерван с помощью <code class="bg-gray-100 px-1 rounded text-rose-500 font-bold">break</code>. Часто бывает в тестах!
+                </p>
+                <div class="bg-slate-800 rounded-xl p-4 shadow-inner">
+<pre class="code-font text-sm sm:text-base text-gray-300 overflow-x-auto">
+x = <span class="text-orange-300">3</span>
+<span class="text-pink-400 font-bold">while</span> x > <span class="text-orange-300">0</span>:
+    <span class="text-blue-300">print</span>(x)
+    x -= <span class="text-orange-300">1</span>
+<span class="text-pink-400 font-bold">else</span>:
+    <span class="text-blue-300">print</span>(<span class="text-green-300">"Готово!"</span>)
+<span class="text-slate-500"># Выведет: 3, 2, 1, Готово!</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Card 5: Частые ошибки -->
+            <div class="bg-rose-50 rounded-2xl p-6 shadow-lg border border-rose-200 hover:shadow-xl transition-shadow duration-300">
+                <div class="flex items-center gap-3 mb-4 text-rose-600">
+                    <i data-lucide="alert-triangle" class="w-8 h-8"></i>
+                    <h2 class="text-2xl font-bold text-gray-800">5. Осторожно: Ошибки</h2>
+                </div>
+                <ul class="space-y-3 text-gray-700">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="x-circle" class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                        <span><strong>Бесконечный цикл:</strong> Забыла изменить переменную в теле цикла. Компьютер зависнет (остановить можно сочетанием <kbd class="bg-gray-200 px-1 rounded text-xs">Ctrl</kbd>+<kbd class="bg-gray-200 px-1 rounded text-xs">C</kbd>).</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="x-circle" class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                        <span><strong>Отступы:</strong> В Питоне отступы (обычно 4 пробела) внутри цикла строго обязательны!</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="x-circle" class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                        <span><strong>Неправильное условие:</strong> Например, написать `while x > 10`, когда x изначально равно 0. Цикл просто ни разу не выполнится.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer / Encouragement -->
+        <footer class="text-center mt-12 bg-gradient-to-r from-pink-500 to-rose-500 rounded-3xl p-8 shadow-lg text-white transform hover:scale-[1.02] transition-transform duration-300 cursor-default">
+            <div class="flex justify-center mb-4">
+                <i data-lucide="heart" class="w-12 h-12 text-white fill-white animate-pulse"></i>
+            </div>
+            <h2 class="text-3xl font-bold mb-4">Евочка, у тебя всё обязательно получится! ❤️</h2>
+            <p class="text-pink-100 text-lg mb-6">Я верю в тебя больше всех на свете. Ты самая умная, и эта контрольная для тебя — пустяк!</p>
+            
+            <div class="bg-white/20 rounded-xl p-5 text-left backdrop-blur-sm border border-white/30 shadow-inner max-w-md mx-auto">
+<pre class="code-font text-sm text-white overflow-x-auto">
+love_for_eva = <span class="text-yellow-300 font-bold">float</span>(<span class="text-green-300">'inf'</span>)
+<span class="text-pink-200 font-bold">while</span> <span class="text-pink-200 font-bold">True</span>:
+    <span class="text-blue-200">print</span>(<span class="text-green-300">"Миша любит Еву бесконечно!"</span>)
+    <span class="text-white/50"># Этот цикл никогда не закончится ✨</span>
+</pre>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Инициализация иконок
+        lucide.createIcons();
+    </script>
+</body>
+</html>
